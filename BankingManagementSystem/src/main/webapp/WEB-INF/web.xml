@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <!--
+        web.xml = Deployment Descriptor
+        
+        CONCEPT: This file configures the entire web application.
+        Tomcat reads this file when the app starts.
+        
+        Since we use @WebServlet annotations, Servlet mappings
+        are auto-detected. Here we only need to:
+        1. Set the welcome file (home page)
+        2. Configure session timeout
+        3. Set error pages (optional but professional)
+    -->
+
+    <!-- App Display Name -->
+    <display-name>BMS Banking Management System</display-name>
+
+    <!-- ─── Welcome File ───────────────────────────────────
+         When user visits http://localhost:8080/BankingSystem/
+         this file is shown first.
+    ──────────────────────────────────────────────────────── -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ─── Session Configuration ──────────────────────────
+         Session timeout = 30 minutes of inactivity.
+         After 30 mins of no activity, user is auto-logged out.
+    ──────────────────────────────────────────────────────── -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- ─── Error Pages ─────────────────────────────────────
+         Custom pages for common HTTP errors.
+         404 = Page not found
+         500 = Internal server error (Java exception)
+    ──────────────────────────────────────────────────────── -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+
+</web-app>
